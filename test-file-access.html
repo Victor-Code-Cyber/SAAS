@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test File Access</title>
+</head>
+<body>
+    <h1>Test d'accès aux fichiers</h1>
+    
+    <input type="file" id="fileInput" accept=".csv" />
+    <button onclick="testFile()">Tester le fichier</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        function testFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            const resultDiv = document.getElementById('result');
+            
+            console.log('Fichier sélectionné:', file);
+            
+            if (file) {
+                console.log('Détails du fichier:', {
+                    name: file.name,
+                    type: file.type,
+                    size: file.size
+                });
+                
+                resultDiv.innerHTML = `
+                    <h3>Fichier détecté:</h3>
+                    <p>Nom: ${file.name}</p>
+                    <p>Type: ${file.type}</p>
+                    <p>Taille: ${file.size} bytes</p>
+                    <p>Est CSV: ${file.name.endsWith('.csv')}</p>
+                `;
+            } else {
+                resultDiv.innerHTML = '<p>Aucun fichier sélectionné</p>';
+            }
+        }
+    </script>
+</body>
+</html> 
